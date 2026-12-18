@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+
+    {{ csrf_meta_tag() }}
+
+    <title>メモアプリ</title>
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> -->
+
+    <!-- BootstrapのCSS -->
+    {{ bootstrap.load_css() }}
+
+    <!-- 自作CSSがある場合はBootstrapの後に読み込む -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+<body>
+    {% block content %}
+    {% endblock %}
+
+    <!-- JavaScript -->
+    {% block scripts %}
+        {{ bootstrap.load_js() }}
+    {% endblock %}
+
+    <!-- DB監視javascript -->
+    {% if current_user.is_authenticated and request.path not in ['/login', '/signup'] %}
+    <script src="{{ url_for('static', filename='js/reminder.js') }}"
+            data-check-url="{{ url_for('reminder.check_reminders') }}"></script>
+    {% endif %}
+    
+    <script>
+    // BFCacheからページが復元された場合は再読み込み
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+            window.location.reload();
+        }
+    });
+    </script>
+
+</body>
+</html>

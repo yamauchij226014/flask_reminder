@@ -1,0 +1,79 @@
+.login-button {
+    width: 25%;
+}
+
+/* メモ一覧テーブル */
+.memo-list-table {
+    width: 100%;
+    min-width: 900px;
+    table-layout: fixed;
+}
+
+/* 各列の幅 */
+.memo-list-table .col-title {
+    width: 20%;
+}
+
+.memo-list-table .col-body {
+    width: 45%;
+}
+
+.memo-list-table .col-datetime {
+    width: 15%;
+}
+
+.memo-list-table .col-status {
+    width: 10%;
+}
+
+/* ステータス列のセルを中央揃え*/
+.memo-list-table th:nth-child(4),
+.memo-list-table td:nth-child(4) {
+    text-align: center;
+}
+
+
+.memo-list-table .col-actions {
+    width: 10%;
+}
+
+/* ゴミ箱のメモ一覧テーブル */
+.trash-table {
+    width: 100%;
+    min-width: 900px;
+    table-layout: fixed;
+}
+
+/* 各列の幅 */
+.trash-table .col-checkbox {
+    width: 5%;
+}
+
+.trash-table .col-title {
+    width: 20%;
+}
+
+.trash-table .col-body {
+    width: 75%;
+}
+
+/* メモ登録フォーム */
+.memo-form {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* メモ本文の入力欄 */
+.memo-body {
+    height: 250px;
+    resize: vertical;
+}
+
+.help-button {
+    width: 1.5rem;
+    height: 1.5rem;
+    line-height: 1;
+    font-size: 0.85rem;
+    font-weight: bold;
+}

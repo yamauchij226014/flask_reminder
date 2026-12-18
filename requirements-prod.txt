@@ -1,0 +1,5 @@
+# アプリケーション共通の依存ライブラリを読み込む
+-r requirements.txt
+
+# 本番（Docker）環境専用
+gunicorn==26.2.0

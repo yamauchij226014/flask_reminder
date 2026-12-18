@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- ページタイトル -->
+    <div class="text-center mb-4">
+        <h1 class="h2 mb-0">編集</h1>
+    </div>
+
+    <!-- 編集フォーム -->
+    <form method="POST" class="memo-form">
+        <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+        <!-- タイトル -->
+        <div class="mb-3">
+            {{ form.title.label(class="form-label") }}
+
+            {{ form.title(
+                class="form-control" + (" is-invalid" if form.title.errors else "")
+            ) }}
+
+            {% for error in form.title.errors %}
+                <div class="invalid-feedback">
+                    {{ error }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- メモ本文 -->
+        <div class="mb-3">
+            {{ form.body.label(class="form-label") }}
+
+            {{ form.body(
+                class="form-control memo-body" + (" is-invalid" if form.body.errors else "")
+            ) }}
+
+            {% for error in form.body.errors %}
+                <div class="invalid-feedback">
+                    {{ error }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- 通知日時 -->
+        <div class="mb-4">
+            {{ form.datetime.label(class="form-label") }}
+
+            {{ form.datetime(
+                type="datetime-local",
+                class="form-control" + (" is-invalid" if form.datetime.errors else "")
+            ) }}
+
+            {% for error in form.datetime.errors %}
+                <div class="invalid-feedback">
+                    {{ error }}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="form-check form-switch mb-4">
+            {{ form.is_enabled(
+                class="form-check-input",
+                role="switch"
+            ) }}
+
+            {{ form.is_enabled.label(class="form-check-label") }}
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            変更
+        </button>
+        <div class="text-end">
+            <a href="{{ url_for('memo.top') }}" class="btn btn-outline-secondary">
+                戻る
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

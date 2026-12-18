@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from 'bootstrap5/form.html' import render_field %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- ページタイトル -->
+    <div class="text-center mb-4">
+        <h1 class="h2 mb-0">削除</h1>
+    </div>
+
+    <!-- 確認フォーム -->
+    <form method="POST" class="memo-form">
+        <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+        <!-- タイトル -->
+        <div class="mb-3">
+            <label class="form-label">タイトル</label>
+            <input class="form-control" type="text" placeholder="{{post.title}}" disabled>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">内容</label>
+            <textarea class="form-control memo-body" type="text" placeholder="{{post.body}}" disabled></textarea>
+        </div>
+                <button type="submit" class="btn btn-danger">
+            削除
+        </button>
+        <div class="text-end">
+            <a href="{{ url_for('memo.top') }}" class="btn btn-outline-secondary">
+                戻る
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

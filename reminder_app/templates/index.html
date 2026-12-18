@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4 text-end">
+    <button type="button" id="enable-notifications" class="btn btn-outline-success">
+        通知の有効化
+    </button>
+
+    <!-- ヘルプボタン -->
+    <button
+        type="button"
+        class="btn btn-outline-secondary rounded-circle p-0 help-button"
+        data-bs-toggle="popover"
+        data-bs-trigger="hover focus"
+        data-bs-placement="right"
+        data-bs-title="通知を有効化できない場合"
+        data-bs-html="true"
+        data-bs-content="
+            <p>
+                アドレスバー左のアイコン →「通知」を「許可」に変更し、ページを再読み込みしてください。
+            </p>
+            <p class='mb-0'>
+                シークレットモードのブラウザでは通知を許可することはできないようです。
+            </p>
+        "
+        aria-label="通知のヘルプ"
+    >
+        ?
+    </button>
+
+</div>
+
+<div class="container py-4">
+
+    <!-- ページタイトルと操作ボタン -->
+    <div class="d-flex flex-column flex-md-row
+                justify-content-between align-items-md-center
+                gap-3 mb-4">
+
+        <h1 class="h2 mb-0">メモアプリ</h1>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ url_for('memo.regist') }}" class="btn btn-primary">
+                新規メモ
+            </a>
+
+            <a href="{{ url_for('trash.trash') }}" class="btn btn-outline-secondary">
+                ゴミ箱
+            </a>
+
+            <form method="POST" action="{{ url_for('auth.logout') }}" class="mb-0">
+
+                <!-- CSRFトークン -->
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="btn btn-outline-danger">
+                    ログアウト
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- メモが登録されていない場合 -->
+    {% if memo_list == [] %}
+
+        <div class="alert alert-info mb-0" role="status">
+            メモは登録されていません
+        </div>
+
+    {% else %}
+
+        <!-- 画面が狭い場合にテーブルを横スクロールできるようにする -->
+        <div class="table-responsive">
+
+            <table class="table table-striped table-hover align-middle memo-list-table">
+
+                <!-- 各列の幅を指定 -->
+                <colgroup>
+                    <col class="col-title">
+                    <col class="col-body">
+                    <col class="col-datetime">
+                    <col class="col-status">
+                    <col class="col-actions">
+                </colgroup>
+
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">タイトル</th>
+                        <th scope="col">メモ</th>
+                        <th scope="col">通知日時</th>
+                        <th scope="col">ステータス</th>
+                        <th scope="col"></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for memo in memo_list %}
+                        <tr>
+                            <td class="text-break">
+                                {{ memo.title if memo.title else '—' }}
+                            </td>
+
+                            <td class="text-break">
+                                {{ memo.body if memo.body else '—' }}
+                            </td>
+
+                            {% if memo.reminders %}
+                                {% set r = memo.reminders[0] %}
+
+                                <td>
+                                    {{ r.remind_at.strftime('%Y-%m-%d %H:%M') }}
+                                </td>
+
+                                <td>
+                                    <span class="badge
+                                        {{ 'bg-success' if r.is_enabled else 'bg-secondary' }}">
+                                        {{ 'オン' if r.is_enabled else 'オフ' }}
+                                    </span>
+                                </td>
+
+                            {% else %}
+                                <td class="text-muted">—</td>
+                                <td class="text-muted">—</td>
+                            {% endif %}
+
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="{{ url_for('memo.edit', id=memo.id) }}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        編集
+                                    </a>
+
+                                    <a href="{{ url_for('memo.delete', id=memo.id) }}"
+                                       class="btn btn-sm btn-outline-danger">
+                                        削除
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    {% endif %}
+    <div class="container mt-4 text-end">
+        <form
+        method="POST"
+        action="{{ url_for('auth.delete_account') }}"
+        class="mb-0"
+        onsubmit="return confirm('アカウントを削除します。元に戻せません。')">
+
+            <!-- CSRFトークン -->
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+        <button
+            type="submit"
+            class="btn btn-secondary">
+            アカウント削除
+        </button>
+
+        </form>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Popoverの対象要素を取得
+            const popoverTriggerList = document.querySelectorAll(
+                '[data-bs-toggle="popover"]'
+            );
+
+            // 取得した要素をそれぞれ初期化
+            popoverTriggerList.forEach(function (element) {
+                new bootstrap.Popover(element);
+            });
+
+        });
+    </script>
+{% endblock %}
