@@ -49,13 +49,13 @@
 ```
 
 ## 主な機能
-1. ユーザー管理 ([`routes/auth.py`](./routes/auth.py)):  
+1. ユーザー管理 ([`reminder_app/routes/auth.py`](./reminder_app/routes/auth.py)):  
 ユーザー登録、ログイン、ログアウト、アカウント削除を各ユーザーが行います。
-2. メモ管理 ([`routes/memo.py`](./routes/memo.py)):  
+2. メモ管理 ([`reminder_app/routes/memo.py`](./reminder_app/routes/memo.py)):  
 メモの作成、一覧表示、編集、削除を行います。通知日時はメモごとに1件設定できます。
-3. ゴミ箱 ([`routes/trash.py`](./routes/trash.py)):  
+3. ゴミ箱 ([`reminder_app/routes/trash.py`](./reminder_app/routes/trash.py)):  
 削除したメモの復元、完全削除、ゴミ箱を空にする操作ができます。
-4. リマインダー通知 ([`routes/reminder.py`](./routes/reminder.py)):  
+4. リマインダー通知 ([`reminder_app/routes/reminder.py`](./reminder_app/routes/reminder.py)):  
 画面を開いている間、ブラウザが定期的にサーバーへ問い合わせ、通知日時を過ぎたメモをデスクトップ通知で知らせます。
 
 ## 使用技術
