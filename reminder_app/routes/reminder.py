@@ -3,6 +3,7 @@ from datetime import datetime
 from flask import Blueprint, jsonify
 from flask_login import login_required, current_user
 from sqlalchemy import select
+from sqlalchemy.orm import contains_eager
 
 from reminder_app.database import Session
 from reminder_app.models import Memo, Reminder
