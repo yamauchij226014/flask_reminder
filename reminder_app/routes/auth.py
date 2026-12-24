@@ -38,11 +38,11 @@ def signup():
                 Session.commit()
             except IntegrityError:
                 Session.rollback()
-                error_message = 'User already exists'
+                error_message = 'ログインに失敗しました'
             else:
                 return redirect(url_for('auth.login'))
         else:
-            error_message = 'User already exists'
+            error_message = '違うIDを使ってください'
 
     return render_template('signup.html', form=form, error_message=error_message)
 
