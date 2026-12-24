@@ -19,6 +19,7 @@ def check_reminders():
     stmt = (
         select(Reminder)
         .join(Memo, Reminder.memo_id == Memo.id)
+        .options(contains_eager(Reminder.memo))
         .where(
             Memo.writer == current_user.unum,
             Memo.is_deleted.is_(False),
