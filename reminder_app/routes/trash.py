@@ -8,7 +8,7 @@ from reminder_app.models import Memo
 trash_bp = Blueprint("trash", __name__)
 
 # ゴミ箱画面
-@trash_bp.route('/trash', methods=['GET', 'POST'])
+@trash_bp.route('/trash', methods=['GET'])
 @login_required
 def trash():
     deleted_memo = Session.scalars(
