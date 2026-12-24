@@ -25,6 +25,10 @@ database_url = URL.create(
     query={"charset": "utf8mb4"}
 )
 
-engine = create_engine(database_url, echo=os.environ.get("SQL_ECHO") == "1")
+engine = create_engine(
+    database_url, 
+    echo=os.environ.get("SQL_ECHO") == "1",
+    pool_pre_ping=True,
+)
 
 Session = scoped_session(sessionmaker(bind=engine))
