@@ -27,6 +27,7 @@ def check_reminders():
             Reminder.notified_at.is_(None),
             Reminder.remind_at <= now
         )
+        .with_for_update(skip_locked=True)
     )
     due_reminders = Session.scalars(stmt).all()
 
