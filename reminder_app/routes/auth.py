@@ -21,6 +21,7 @@ def logout():
 
 
 @auth_bp.route("/signup", methods=['GET', 'POST'])
+@limiter.limit(API_REGISTER_LIMIT, methods=["POST"])
 def signup():
     error_message = ''
     form = SignupForm(request.form)
