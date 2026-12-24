@@ -79,11 +79,8 @@ def delete_account():
     if account is None:
         abort(404)
 
-    if request.method == 'POST':
-        # 画面からの登録情報の取得
-        Session.delete(account)
-        Session.commit()
-        logout_user()
-        return redirect(url_for('auth.login'))
-
-    return render_template('index.html')
+    # 画面からの登録情報の取得
+    Session.delete(account)
+    Session.commit()
+    logout_user()
+    return redirect(url_for('auth.login'))
