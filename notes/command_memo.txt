@@ -1,0 +1,33 @@
+docker compose up -d --build
+docker compose restart nginx
+
+pip freeze > requirements.txt
+
+
+tailscale serve status
+
+https://kaien1870.tailf0f666.ts.net/        #8080
+https://kaien1870.tailf0f666.ts.net:8443/   $8081
+
+自分のTailscale端末だけが見られる設定を作る
+tailscale serve --bg --https=443 http://127.0.0.1:8080
+tailscale serve --bg --https=8443 http://127.0.0.1:8081
+
+インターネットからも見られる状態にする
+tailscale funnel --bg --https=443 http://127.0.0.1:8080
+tailscale funnel --bg --https=8443 http://127.0.0.1:8081
+
+公開設定を削除。
+serveとfunnelは同じ設定を共有しているため、作業PCからのアクセスも消える
+tailscale serve --https=443 off     #8080
+tailscale funnel --https=8443 off   #8081
+tailscale serve reset               #全削除
+
+
+
+リマインダーアプリの起動
+flask --app reminder_app run --debug
+
+alembic revision --autogenerate --rev-id 877b5ed3146d -m "initial schema"
+alembic upgrade head
+alembic check
